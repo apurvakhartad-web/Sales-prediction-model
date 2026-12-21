@@ -95,6 +95,15 @@ The project includes visual analysis of:
 - Sales by one time vs repeat customers
 
 ## 8. Build ML model
+### Feature engineering -
+Created lag sales and rolling, rolling sales averages and extracted date components to help model learn purchase patterns. Numerical features are prepared using median imputation to handle missing values and are standardized on same scale. Categorical features are prepared using most frequent imputation to handle missing values and one hot encoded.
+
+### Prediction models - 
+Data is split into 80/20 using date based split, so that future date observations do not influence model trained on earlier observations. 
+Trained linear regression model as baseline. Baseline model is evaluated on test data and found to have RMSE of 44090 and R^2 of 0.84. A random forest model is trained, evaluated and found to have RMSE of 35803 and R^2 of 0.9. This demonstrate 18% improvement in RMSE and 7% improvement in R^2. 
+
+### Hyperparameter tuning - 
+Used date based cross validation and RandomizedSearchCV for hyperparameter tuning. This marginally improved RMSE by 1.73%.
 
 
 ## 8. Tools and Technologies
@@ -117,12 +126,9 @@ Sales prediction model/
     data cleaning.ipynb
     ML.ipynb
   outputs/
-    charts/
-    dashboards/
   reports/
     raw data summary
-    data cleaning
-    
+    data cleaning    
   README.md  
 ```
 
