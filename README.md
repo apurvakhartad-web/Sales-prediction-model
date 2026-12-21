@@ -2,14 +2,14 @@
 
 ## 1. Project Overview
 
-This project focuses on cleaning and analysing e-commerce sales data to identify business trends, understand customer purchasing behaviour, generate actionable business insights and create a sales prediction model. 
+This project focuses on cleaning and analysing e-commerce sales data to understand customer purchasing behaviour, generate actionable business insights and create a sales prediction model. 
 
 The model is created based on store level patterns, location, product level information including unit price and discount, factors influencing purachase behaviour including weather index, promotional activity and holiday flag and marketing spend. 
 
 ## 2. Project Objectives
 
 - Perform data cleaning to improve data quality.
-- Conduct exploratory data analysis (EDA) to identify trend in sales and category level performance.
+- Conduct exploratory data analysis (EDA) to understand category level performance.
 - Provide data-driven recommendations to support customer engagement and revenue growth.
 - Transform raw data into features to train sales prediction model
 
@@ -45,69 +45,57 @@ Data quality checks were performed before proceeding with the analysis.
 **Missing Value Treatment**
 - Fill missing origin of marketing leads with "other publicities"
 - Isolated orders not approved, orders approved but not fulfilled and order passed through carrier but not reaching customers for further investigation. This reduced number of records of orders table to 96461
-- 
-
-**Duplicate Analysis**
-- Identified and removed 50 fully duplicated records.
-- Verified that no records shared an Order_ID.
-- Checked for valid repeated transactions.
 
 **Data Validation**
-- Standardised category names by removing whitespace, correcting case, and addressing spelling inconsistencies.
-- Converted date values into Pandas datetime format.
-- Checked date consistency and malformed values.
-
-After removing duplicate records, the dataset contained **9,975 records**.
+- Replace product name in Portuguese with English name
+- Standardized all unknown origins as 'Other'
+- Replaced 0 product weight as null as it is unlikely to have zero product weight
+- Replaced 0 freight values as null as it is unlikely to have zero freight value
+- Standardized unknown payment types as 'Other'
+- Fixed column names for readability
+- Fixed data types to analyse time based trends
 
 ## 5. Key Performance Indicators
 
 | KPI | Result |
 |---|---:|
-| Total Revenue | 291,099,727 |
-| Total Orders | 9,975 |
-| Average Order Value | 29,183 |
-| Total Units Sold | 44,865 |
+| Total Revenue | 1735325660 |
+| Total Orders | 21920 |
+| Average Order Value | 79166 |
+| Total Units Sold | 415197 |
 | Top-Selling Category | Electronics |
-| Top Revenue-Generating Product | Smartwatch |
 
 ## 6. Exploratory Data Analysis and Key Insights
 
-### A. Sales and Profitability Trends
-
-- Monthly profit analysis revealed a sharp decline of approximately **21% in June 2025**.
-- Category-level analysis indicated that Beauty, Electronics, Books, and Fashion contributed to this decline.
-- These categories collectively account for approximately 70% of the customer base.
-
-**Business Recommendation:**
-- Review product pricing periodically against competitor offerings.
-- Introduce loyalty incentives to improve customer retention.
-
-The competitor-pricing explanation is a potential hypothesis and would require competitor pricing data for validation.
-
 ### B. Customer Insights
 
-- The Regular customer segment records the highest order frequency.
-- Electronics is the preferred category across all three customer segments based on order frequency.
-- Repeat customers contribute approximately **91.3% of total revenue**.
+- Health_beauty category contribute most revenue while bed_bath_table category is responsible for highest engagement, although ranking 3rd highest in revenue contribution.
+- One time customers contribute approximately **94.07% of total revenue**.
+
+### B. Diagnosis
+1. Either of UI, product recommendation, pricing, delivery coverage, checkout experience not at par with expectations. Although, user feedback, location of customer, UI and pricing comparison with competitors, checkout abandonment and customer complaint data would be required to validate this.
+2. A useful product need not be expensive.
 
 **Business Recommendations:**
-- Introduce loyalty programmes and personalised product recommendations to retain Regular customers.
-- Explore cross-selling opportunities within the Electronics category.
-- Use customer segmentation and clustering techniques to improve product recommendations.
-- Prioritise customer retention campaigns given the substantial revenue contribution from repeat customers.
+1. Offer loyalty bonus to customers.
+2. Use clustering for recommendation to improve engagement
+3. Revise pricing and UI periodically using market benchmarking 
+4. Enforce continuous improvement to address customer complaints
+5. Expand delivery coverage
+6. Clusetring could be used for recommendation among customers engaged with top category to increase engagement.
+7. Implement cross selling of high value products among those customers 
 
-## 7. Dashboard and Visualisation
+## 7. Visualisation
 
 The project includes visual analysis of:
 
-- Monthly profit trends.
-- Category-level monthly profit trends.
-- Customer segment contribution.
-- Category-level revenue and profitability.
-- Monthly revenue and profit performance.
+- Monthly sales and order count trend
+- Top 5 product categories by sales and engagement
+- Payment method preference
+- Sales by one time vs repeat customers
 
-An interactive dashboard enables analysis across customer segments.
-![E-Commerce Sales Dashboard](outputs/dashboards/dashboard.png)
+## 8. Build ML model
+
 
 ## 8. Tools and Technologies
 
@@ -115,29 +103,31 @@ An interactive dashboard enables analysis across customer segments.
 - **Pandas** – Data manipulation and cleaning.
 - **NumPy** – Numerical operations.
 - **Matplotlib** – Data visualisation.
-- **Seaborn** – Statistical visualisation.
+- **Scikit learn** – Train machine learning models
 - **Jupyter Notebook** – Development and analysis environment.
-- **ipywidgets** – Interactive dashboard controls.
 
 ## 9. Repository Structure
 
 ```text
-E-commerce sales data analysis/
+Sales prediction model/
   data/
     raw/
     cleaned/
   notebooks/
-    notebook.ipynb
+    data cleaning.ipynb
+    ML.ipynb
   outputs/
     charts/
     dashboards/
   reports/
-    report.ipynb
+    raw data summary
+    data cleaning
+    
   README.md  
 ```
 
 ## 10. Conclusion
 
-This project demonstrates the application of Python for data cleaning, exploratory data analysis, visualisation, and business insight generation.
+This project demonstrates the application of Python for data cleaning, exploratory data analysis, visualisation, business insight generation and sales prediction.
 
-The analysis highlights the importance of customer retention, category-level profitability monitoring, and pricing strategy in supporting sustainable e-commerce revenue growth.
+The analysis highlights the importance of continuous improvement and targeted recommendation in supporting sustainable e-commerce revenue growth.
